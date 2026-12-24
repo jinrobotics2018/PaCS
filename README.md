@@ -1,23 +1,29 @@
 # Analyzing and Exploiting the Complementarity of Contact and Hand Skeleton Representations for Dexterous Grasp Generation
 
+## Repository contents
+
+- [Data](data/) — four CSV files with the records for Tables 1–6.
+- [Code](code/reproduce_tables.py) — Python script for reproducing the tables and confidence intervals.
+- [Demo video](video/PaCS_Demo.mp4) — PaCS-Grasp workflow and example grasps. The video is stored with Git LFS.
+
 ## Reproduce Tables 1–6
 
-Keep the six files together. Run the following command from this directory.
+Run the following command from the repository root.
 
 ```bash
-python reproduce_tables.py
+python code/reproduce_tables.py
 ```
 
-The script prints the six tables and the accompanying paired confidence intervals. It reads only the four CSV files. No network connection, raw datasets, model weights or simulator are required.
+The script prints the six tables and the accompanying paired confidence intervals. It reads only the four CSV files in `data/`. No network connection, raw datasets, model weights or simulator are required.
 
 Tested with CPython 3.12.3 and NumPy 1.26.4, and with CPython 3.9.23 and NumPy 1.23.5. NumPy is the only external dependency. For the first environment, install it with `python -m pip install numpy==1.26.4`.
 
 | CSV | Tables | Rows | Unit of observation |
 |---|---|---:|---|
-| `taxonomy_pairs.csv` | 1–2 | 1,299 | One unordered, within-object grasp pair |
-| `selector_results.csv` | 3 | 1,560 | One selection slot, including candidates shared across selectors |
-| `pipeline_results.csv` | 4 | 1,170 | One candidate evaluated by a complete pipeline |
-| `ablation_results.csv` | 5–6 | 1,602 | One candidate evaluated under one guidance condition |
+| [`taxonomy_pairs.csv`](data/taxonomy_pairs.csv) | 1–2 | 1,299 | One unordered, within-object grasp pair |
+| [`selector_results.csv`](data/selector_results.csv) | 3 | 1,560 | One selection slot, including candidates shared across selectors |
+| [`pipeline_results.csv`](data/pipeline_results.csv) | 4 | 1,170 | One candidate evaluated by a complete pipeline |
+| [`ablation_results.csv`](data/ablation_results.csv) | 5–6 | 1,602 | One candidate evaluated under one guidance condition |
 
 ## Fields and metrics
 

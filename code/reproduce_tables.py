@@ -1,4 +1,4 @@
-"""Reproduce Tables 1-6 from the four adjacent CSV files. No external data are used."""
+"""Reproduce Tables 1-6 from the four CSV files in data/. No external data are used."""
 import csv
 import random
 from collections import defaultdict
@@ -6,7 +6,7 @@ from pathlib import Path
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1] / "data"
 DRAWS, SEED = 10_000, 42
 PENETRATION_MM = 10.0
 RULES = ("Contact", "Skeleton", "Combined")
